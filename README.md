@@ -1,4 +1,4 @@
-NEURAL NETWORK APPROXIMATION
+**NEURAL NETWORK APPROXIMATION**
 
  This project focuses on the approximation of a function f : [0,1] → R or
  f : [0,1]2 → R by using a neural network. 
