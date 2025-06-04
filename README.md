@@ -1,6 +1,11 @@
-**NEURAL NETWORK APPROXIMATION**
 
- This project focuses on the approximation of a function f : [0,1] → R or
+# NEURAL NETWORK APPROXIMATION
+
+
+
+## Welcome to Neural Approximation
+
+This project focuses on the approximation of a function f : [0,1] → R or
  f : [0,1]2 → R by using a neural network. 
  
  Deep neural networks (DNNs)  have achieved great success in areas like image processing, natural language
