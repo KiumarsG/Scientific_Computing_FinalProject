@@ -1,17 +1,33 @@
+# 🧠 Neural Network Approximation
 
-# NEURAL NETWORK APPROXIMATION
+### A Scientific Computing Practical Project
 
+---
 
+## 📌 Project Overview
 
-## Welcome to Neural Approximation
+This project demonstrates how **Neural Networks** can approximate mathematical functions using **PyTorch**. It focuses on training a feedforward neural network to learn functions like `f(x) = sin(x)`, `f(x) = x²`, and `f(x) = exp(-x²)` by minimizing the Mean Squared Error loss between predicted and actual values.
 
-This project focuses on the approximation of a function f : [0,1] → R or
- f : [0,1]2 → R by using a neural network. 
- 
- Deep neural networks (DNNs)  have achieved great success in areas like image processing, natural language
- processing, video, and audio synthesis. 
- 
- They have long been used for regression
- tasks, approximating functions from samples. As universal approximators for
- continuous functions, DNNs with ReLU activation functions have been shown
- to provide guaranteed convergence rates for certain function classes.
+---
+
+## 📂 Project Structure
+
+```text
+.
+├── nna/                    # Core modules
+│   ├── data_loader.py      # Generate synthetic data
+│   ├── model.py            # Network architecture
+│   ├── train.py            # Training routine
+│   ├── evaluate.py         # Evaluation of model
+│   └── utils.py            # Helper functions
+│
+├── tests/                 # Unit tests using pytest
+│   ├── test_data_loader.py
+│   ├── test_model.py
+│   ├── test_train.py
+│   ├── test_evaluate.py
+│   └── test_utils.py
+│
+├── requirements.txt       # Dependencies
+├── README.md              # Project summary
+└── .gitlab-ci.yml         # (Optional) GitLab CI pipeline
