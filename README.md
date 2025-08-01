@@ -16,7 +16,7 @@ PINNs leverage both data and the underlying physical laws (expressed as differen
 ## Project Structure
 
 ```
-src/
+src_pinn/
 │   __init__.py
 │   data_generator.py   # Functions for generating collocation and plot points
 │   models.py           # PINN neural network architecture
