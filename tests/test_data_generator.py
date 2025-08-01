@@ -1,7 +1,7 @@
 # tests_pinn/test_data_generator.py
 
 import torch
-from src.nn_approximator import create_collocation_points
+from src.models import create_collocation_points
 
 def test_create_collocation_points():
     """
