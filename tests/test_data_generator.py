@@ -5,7 +5,7 @@ from src.models import create_collocation_points
 
 def test_create_collocation_points():
     """
-    Tests the create_collocation_points function.
+    Tests the create_collocation_points function. 
     """
     # 1. Define test parameters
     t_start, t_end = 0.0, 1.0
@@ -21,3 +21,5 @@ def test_create_collocation_points():
     assert t_col.requires_grad, "Gradient tracking should be enabled"
     assert torch.min(t_col) >= t_start, "Minimum value should be at or after t_start"
     assert torch.max(t_col) <= t_end, "Maximum value should be at or before t_end"
+
+    
