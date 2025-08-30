@@ -1,20 +1,26 @@
 import torch
+import numpy as np
+from sklearn.metrics import root_mean_squared_error as RMSE
 
 class TrainEval:
     '''
     This is a class that recieves an NN model and turn it into an object.
     It contains training and evaluation attributes to make these processes easier to work with.
+    Notice that we did not add the option of training on GPU since the model is small and CPU 
+    would work just fine.
     '''
 
-    def __init__(self, model, optimizer, dataloader, criterion):
+    def __init__(self, model, optimizer, dataloader, test_dataloader, criterion):
         '''
         We create four objects, model (defined by the pytorch library), results (which will be 
-        updated through training and evaluation processes), optimizer and criterion (loss funtion).
+        updated through training and evaluation processes), optimizer, dataloaders and 
+        criterion (loss funtion).
         '''
         self.model = model
         self.optimizer = optimizer
         self.criterion = criterion
         self.data_loader = dataloader
+        self.test_data_loader = test_dataloader
         self.results = {}
 
 
@@ -116,3 +122,35 @@ class TrainEval:
             epoch_data.append(average_epoch_loss)
 
         return self.model, epoch_data
+    
+        
+    def evaluate(self):
+        '''
+        This function will evaluate the performance of the newly trained model on the test_dataloader
+        '''
+        self.model.eval()
+        total_loss = 0
+        all_preds = []
+        all_targets = []
+
+        with self.model.no_grad():
+            for x, idx in enumerate(self.test_data_loader):
+
+                y = x[:, -1]
+                x = x[:, :-1]
+
+                preds = self.model(x)
+                batch_loss = self.criterion(preds, y)
+
+                total_loss += batch_loss.item()
+                all_preds = np.array(all_preds.extend(preds.numpy()))
+                all_targets = np.array(all_targets.extend(y.numpy()))
+
+        rmse = RMSE(all_preds, all_targets)
+        self.results[self.model] = {
+            'targets': all_targets,
+            'predictions': all_preds,
+            'rmse loss': rmse
+        }
+
+        return self.results
