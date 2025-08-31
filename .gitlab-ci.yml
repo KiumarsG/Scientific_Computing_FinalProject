@@ -7,7 +7,6 @@ stages:
   - test
 
 # I added the cache key to save the dependencies for faster usage in later tests
-Build Stage
 install_dependencies:
 stage: build
 script:
@@ -28,7 +27,7 @@ run_tests:
 stage: test
 script:
   - echo "Running tests..."
-  - python $TEST_FILE
+  - python -m unittest -v --xml-output=junit-report.xml $TEST_FILE
 cache:
 key: "$CI_COMMIT_REF_SLUG"
 paths:
@@ -39,4 +38,3 @@ when: always
 reports:
 junit:
   - "junit-report.xml"
-
