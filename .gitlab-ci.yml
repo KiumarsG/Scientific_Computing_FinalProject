@@ -1,0 +1,42 @@
+image: python:3.9
+variables:
+REQUIREMENTS_FILE: "requirements_TEU.txt"
+TEST_FILE: "tests_TEU.py"
+stages:
+  - build
+  - test
+
+# I added the cache key to save the dependencies for faster usage in later tests
+Build Stage
+install_dependencies:
+stage: build
+script:
+  - echo "Installing dependencies..."
+  - pip install -r $REQUIREMENTS_FILE
+cache:
+key: "$CI_COMMIT_REF_SLUG"
+paths:
+  - .cache/pip
+policy: push
+artifacts:
+paths:
+  - "requirements_TEU.txt"
+
+# I added some other keys to the test stage that would help me better in the debugging
+# phase (like adding when and junit to always get the test report)
+run_tests:
+stage: test
+script:
+  - echo "Running tests..."
+  - python $TEST_FILE
+cache:
+key: "$CI_COMMIT_REF_SLUG"
+paths:
+  - .cache/pip
+policy: pull
+artifacts:
+when: always
+reports:
+junit:
+  - "junit-report.xml"
+
