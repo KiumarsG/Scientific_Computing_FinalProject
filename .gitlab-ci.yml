@@ -27,7 +27,7 @@ run_tests:
   stage: test
   script:
     - echo "Running tests..."
-    - python -m xmlrunner --output-file junit-report.xml $TEST_FILE
+    - python -m xmlrunner --output-dir test-results $TEST_FILE
   cache:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
