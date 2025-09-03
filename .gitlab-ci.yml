@@ -22,17 +22,11 @@ install_dependencies:
     paths:
       - "requirements_TEU.txt"
 
-# I added some other keys to the test stage that would help me in the debugging
-# phase (like adding when and junit to always get the test report)
 run_tests:
   stage: test
   script:
-  # adding the following 3 new lines to see what the problem is
-    - echo "Installing dependencies for test job..."
-    - pip install --upgrade pip
-    - pip install -r $REQUIREMENTS_FILE
     - echo "Running tests..."
-    - python -m xmlrunner --output-dir test-results $TEST_FILE
+    - python -m unittest -v $TEST_FILE
   cache:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
@@ -40,5 +34,3 @@ run_tests:
     policy: pull
   artifacts:
     when: always
-    reports:
-      junit: "junit-report.xml"
