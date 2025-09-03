@@ -37,12 +37,12 @@ class TrainEval:
         for epoch in range(num_epochs):
             average_epoch_loss = 0
 
-            for x, idx in enumerate(self.data_loader):
+            for idx, x in enumerate(self.data_loader):
                 self.optimizer.zero_grad()
 
                 # separating the features and the target in each of the minibatches
                 y = x[:, -1]
-                X = x[:, -1]
+                X = x[:, :-1]
 
                 # calculating the prediction, the first derivative, the second derivative, the residuals
                 # of it and the loss corresponding to them
@@ -97,12 +97,12 @@ class TrainEval:
         for epoch in range(num_epochs):
             average_epoch_loss = 0
 
-            for x, idx in enumerate(self.data_loader):
+            for idx, x in enumerate(self.data_loader):
                 self.optimizer.zero_grad()
 
                 # separating the features and the target in each of the minibatches
                 y = x[:, -1]
-                X = x[:, -1]
+                X = x[:, :-1]
 
                 # calculating the prediction
                 preds = self.model(X)
@@ -134,7 +134,7 @@ class TrainEval:
         all_targets = []
 
         with self.model.no_grad():
-            for x, idx in enumerate(self.test_data_loader):
+            for idx, x in enumerate(self.test_data_loader):
 
                 y = x[:, -1]
                 x = x[:, :-1]
