@@ -2,4 +2,4 @@ torch
 numpy
 matplotlib
 scikit-learn
-junit-xml
+xmlrunner
