@@ -19,11 +19,13 @@ class DummyNN(nn.Module):
         super().__init__()
 
         self.simple_layer = nn.Linear(in_features=1,
+                                      out_features=5)
+        self.hidden_layer = nn.Linear(in_features=5,
                                       out_features=1)
         self.non_linearity = nn.ReLU()
 
     def forward(self, x):
-        return self.non_linearity(self.simple_layer(x))
+        return self.non_linearity(self.hidden_layer(self.simple_layer(x)))
     
 
 class TestUtilities(unittest.TestCase):
@@ -82,19 +84,41 @@ class TestUtilities(unittest.TestCase):
                                   dl,
                                   test_dl,
                                   self.criterion)
-        self.model, epoch_data = wrapped_model.train(num_epochs=3)
+        wrapped_model_pinn = TrainEval(self.model, 
+                                       self.optimizer, 
+                                       dl,
+                                       test_dl,
+                                       self.criterion)
+        self.model, epoch_data = wrapped_model.train_general(num_epochs=100)
+        self.model_pinn, epoch_data_pinn = wrapped_model_pinn.train_pinn(num_epochs=100,
+                                                                         init_condition=1.0,    #initial condition for f(x)=x^2
+                                                                         init_condition_derivative=0.0)     #same as above line
 
-        to_test_shape = self.model(synthetic_train_data).shape
-        first_average = (epoch_data[0]+epoch_data[1])/2
-        second_average = (epoch_data[1]+epoch_data[2])/2
+        to_test_shape = self.model(synthetic_train_data[:, :-1]).shape
+        to_test_shape_pinn = self.model_pinn(synthetic_train_data[:, :-1]).shape
+        first_loss = epoch_data[0]
+        last_loss = epoch_data[-1]
+        first_loss_pinn = epoch_data_pinn[0]
+        last_loss_pinn = epoch_data_pinn[-1]
 
         self.assertTrue(
             to_test_shape == (self.num_samples, 1),
             f"output shape is {to_test_shape} which is incorrect"
         )
         self.assertLess(
-            second_average,
-            first_average,
+            last_loss,
+            first_loss,
+            "loss did not decrease"
+        )
+
+        self.assertTrue(
+            to_test_shape_pinn == (self.num_samples, 1),
+            f"output shape is {to_test_shape_pinn} which is incorrect"
+        )
+
+        self.assertLess(
+            last_loss_pinn,
+            first_loss_pinn,
             "loss did not decrease"
         )
 

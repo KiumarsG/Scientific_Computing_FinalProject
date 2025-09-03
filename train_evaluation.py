@@ -41,18 +41,18 @@ class TrainEval:
                 self.optimizer.zero_grad()
 
                 # separating the features and the target in each of the minibatches
-                y = x[:, -1]
-                X = x[:, :-1]
+                y = x[:, -1].unsqueeze(1)
+                X = x[:, :-1].clone().detach().requires_grad_(True)
 
                 # calculating the prediction, the first derivative, the second derivative, the residuals
                 # of it and the loss corresponding to them
                 preds = self.model(X)
                 preds_dx = torch.autograd.grad(preds,
-                                              x,
+                                              X,
                                               grad_outputs=torch.ones_like(preds),
                                               create_graph=True)[0]
                 preds_dx2 = torch.autograd.grad(preds_dx,
-                                              x,
+                                              X,
                                               grad_outputs=torch.ones_like(preds_dx),
                                               create_graph=True)[0]
                 residual = preds + preds_dx2
@@ -63,7 +63,7 @@ class TrainEval:
                                       requires_grad=True)
                 preds0 = self.model(x_init)
                 preds0_dx = torch.autograd.grad(preds0,
-                                              x,
+                                              x_init,
                                               grad_outputs=torch.ones_like(preds0),
                                               create_graph=True)[0]
                 loss_ic = (preds0 - init_condition) ** 2
@@ -86,7 +86,7 @@ class TrainEval:
         return self.model, epoch_data
 
 
-    def train(self, num_epochs):
+    def train_general(self, num_epochs):
         '''
         This train function just uses the architecture and loss_function given by the user to 
         approximate the original and explicit function.
@@ -101,7 +101,7 @@ class TrainEval:
                 self.optimizer.zero_grad()
 
                 # separating the features and the target in each of the minibatches
-                y = x[:, -1]
+                y = x[:, -1].unsqueeze(1)
                 X = x[:, :-1]
 
                 # calculating the prediction
@@ -136,7 +136,7 @@ class TrainEval:
         with self.model.no_grad():
             for idx, x in enumerate(self.test_data_loader):
 
-                y = x[:, -1]
+                y = x[:, -1].unsqueeze(1)
                 x = x[:, :-1]
 
                 preds = self.model(x)
