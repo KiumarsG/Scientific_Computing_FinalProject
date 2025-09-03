@@ -3,24 +3,7 @@ variables:
   REQUIREMENTS_FILE: "requirements_TEU.txt"
   TEST_FILE: "tests_TEU.py"
 stages:
-  # - build
   - test
-
-# I added the cache key to save the dependencies for faster usage in later tests
-# install_dependencies:
-#   stage: build
-#   script:
-#     - echo "Installing dependencies..."
-#     - pip install --upgrade pip
-#     - pip install -r $REQUIREMENTS_FILE
-#   cache:
-#     key: "$CI_COMMIT_REF_SLUG"
-#     paths:
-#       - .cache/pip
-#     policy: push
-#   artifacts:
-#     paths:
-#       - "requirements_TEU.txt"
 
 run_tests:
   stage: test
