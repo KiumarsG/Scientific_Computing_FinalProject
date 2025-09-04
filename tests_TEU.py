@@ -7,6 +7,7 @@ from train_evaluation import TrainEval
 from plotting import Plotting
 import torch
 import torch.nn as nn
+import numpy as np
 
 class DummyNN(nn.Module):
     '''
@@ -23,7 +24,7 @@ class DummyNN(nn.Module):
                                       out_features=5)
         self.hidden_layer = nn.Linear(in_features=5,
                                       out_features=1)
-        self.non_linearity = nn.ReLU()
+        self.non_linearity = nn.Tanh()
 
     def forward(self, x):
         return self.non_linearity(self.hidden_layer(self.simple_layer(x)))
@@ -181,6 +182,22 @@ class TestUtilities(unittest.TestCase):
             graphs_axis.lines[1].get_label(),
             'Approximated function'
         )
+
+    def test_evaluate(self):
+        '''
+        In this function I will test whether the evaluate method in the TrainEval class defined
+        in the train_evaluation.py returns what we should expect from it to return, that is, a
+        dictionary with three keys: 1.model 2.predictions 3.rmse loss.
+        Since in 2 and in 3 the results are not fixed numbers we cannot test the numbers themselves,
+        but only the data types and the existance of what we expect.
+        '''
+        results = self.wrapped_model.evaluate()
+        # first check if results is a dictionary
+        self.assertIsInstance(results, dict)
+        # to check what the values corresponding to the three keys are
+        self.assertIsInstance(results['targets'], (list, np.ndarray))
+        self.assertIsInstance(results['predictions'], (list, np.ndarray))
+        self.assertIsInstance(results['rmse loss'], (float, np.floating))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

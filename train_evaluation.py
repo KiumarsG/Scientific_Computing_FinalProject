@@ -145,9 +145,10 @@ class TrainEval:
                 total_loss += batch_loss.item()
                 all_preds.append(preds.numpy())
                 all_targets.append(y.squeeze().numpy())
-                
+
         rmse = RMSE(all_preds, all_targets)
-        self.results[self.model] = {
+        self.results = {
+            'model': self.model,
             'targets': all_targets,
             'predictions': all_preds,
             'rmse loss': rmse
