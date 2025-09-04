@@ -46,4 +46,4 @@ class Plotting:
         return self.fig, self.axes
     
     def show(self):
-        self.fig.show()
+        plt.show()

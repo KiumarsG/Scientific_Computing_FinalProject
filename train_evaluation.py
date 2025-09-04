@@ -133,19 +133,19 @@ class TrainEval:
         all_preds = []
         all_targets = []
 
-        with self.model.no_grad():
+        with torch.no_grad():
             for idx, x in enumerate(self.test_data_loader):
 
                 y = x[:, -1].unsqueeze(1)
                 x = x[:, :-1]
 
-                preds = self.model(x)
+                preds = self.model(x).squeeze()
                 batch_loss = self.criterion(preds, y)
 
                 total_loss += batch_loss.item()
-                all_preds = np.array(all_preds.extend(preds.numpy()))
-                all_targets = np.array(all_targets.extend(y.numpy()))
-
+                all_preds.append(preds.numpy())
+                all_targets.append(y.squeeze().numpy())
+                
         rmse = RMSE(all_preds, all_targets)
         self.results[self.model] = {
             'targets': all_targets,
