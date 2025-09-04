@@ -4,6 +4,7 @@
 # and not the output of the functions.
 import unittest
 from train_evaluation import TrainEval
+from plotting import Plotting
 import torch
 import torch.nn as nn
 
@@ -47,15 +48,7 @@ class TestUtilities(unittest.TestCase):
                                          lr=0.01)
         self.criterion = nn.MSELoss()
 
-    def test_shape_and_loss(self):
-        '''
-        Here I will do the training step to get the trained model and the epoch loss data and test
-        whether they make sense or not. For this to happen we need synthetic data which we can use
-        numpy or math library in python, but instead for easier usage and less code I will just ask
-        an AI to generate it (for a simple function like f(x)=x^2) for me and define the data 
-        variables locally inside the function.
-        '''
-        synthetic_train_data = torch.tensor(
+        self.synthetic_train_data = torch.tensor(
             [
                 [0.0, 0.0],
                 [0.2, 0.04],
@@ -64,38 +57,51 @@ class TestUtilities(unittest.TestCase):
                 [0.8, 0.64]
             ]
         )
-        synthetic_test_data = torch.tensor(
+        self.synthetic_test_data = torch.tensor(
             [
                 [0.9, 0.81]
             ]
         )
-        dl = torch.utils.data.DataLoader(
-            synthetic_train_data,
+
+        # DataLoaders
+        self.dl = torch.utils.data.DataLoader(
+            self.synthetic_train_data,
             batch_size=2,
             shuffle=True
         )
-        test_dl = torch.utils.data.DataLoader(
-            synthetic_test_data
+        self.test_dl = torch.utils.data.DataLoader(
+            self.synthetic_test_data
         )
 
-
-        wrapped_model = TrainEval(self.model, 
-                                  self.optimizer, 
-                                  dl,
-                                  test_dl,
-                                  self.criterion)
-        wrapped_model_pinn = TrainEval(self.model, 
-                                       self.optimizer, 
-                                       dl,
-                                       test_dl,
+        self.wrapped_model = TrainEval(self.model,
+                                       self.optimizer,
+                                       self.dl,
+                                       self.test_dl,
                                        self.criterion)
-        self.model, epoch_data = wrapped_model.train_general(num_epochs=100)
-        self.model_pinn, epoch_data_pinn = wrapped_model_pinn.train_pinn(num_epochs=100,
-                                                                         init_condition=1.0,    #initial condition for f(x)=x^2
-                                                                         init_condition_derivative=0.0)     #same as above line
 
-        to_test_shape = self.model(synthetic_train_data[:, :-1]).shape
-        to_test_shape_pinn = self.model_pinn(synthetic_train_data[:, :-1]).shape
+        self.wrapped_model_pinn = TrainEval(self.model,
+                                            self.optimizer,
+                                            self.dl,
+                                            self.test_dl,
+                                            self.criterion)
+
+    def test_shape_and_loss(self):
+        '''
+        Here I will do the training step to get the trained model and the epoch loss data and test
+        whether they make sense or not. For this to happen we need synthetic data which we can use
+        numpy or math library in python, but instead for easier usage and less code I will just ask
+        an AI to generate it (for a simple function like f(x)=x^2) for me and define the data 
+        variables locally inside the function.
+        '''
+        self.model, epoch_data = self.wrapped_model.train_general(num_epochs=100)
+        self.model_pinn, epoch_data_pinn = self.wrapped_model_pinn.train_pinn(
+            num_epochs=100,
+            init_condition=1.0,    #initial condition for f(x)=x^2
+            init_condition_derivative=0.0   #same as above line
+            )
+
+        to_test_shape = self.model(self.synthetic_train_data[:, :-1]).shape
+        to_test_shape_pinn = self.model_pinn(self.synthetic_train_data[:, :-1]).shape
         first_loss = epoch_data[0]
         last_loss = epoch_data[-1]
         first_loss_pinn = epoch_data_pinn[0]
@@ -122,6 +128,59 @@ class TestUtilities(unittest.TestCase):
             "loss did not decrease"
         )
 
+    def test_plots(self):
+        '''
+        This function will test whether the plot class I defined in plotting.py works fine. But
+        since testing a plot function is different from testing a nummerical function, it requires
+        different evaluations. I will explain what each of the lines do in the following.
+        '''
+        name = 'x^2'
+        self.model, epoch_data = self.wrapped_model.train_general(num_epochs=10)
+        plotter = Plotting(self.model,
+                           epoch_data,
+                           self.synthetic_train_data,
+                           function_name=name)
+        
+
+        #first I will define a variable for each of the plots
+        fig, axes = plotter.plot_loss()
+        loss_axis = axes[0]
+        fig, axes = plotter.plot_graphs()
+        graphs_axis = axes[1]
+
+        # in the following I will test the functionality of the plot for the loss curve
+        self.assertEqual(          # checks if the title is correct
+            loss_axis.get_title(), 
+            'Training loss curve'
+            )
+        self.assertEqual(          # checks how many lines are in this graph (should be only the loss curve)
+            len(loss_axis.lines),
+            1
+        )
+        self.assertEqual(          # checks that the first and the only line in the plot is the loss curve
+            loss_axis.lines[0].get_label(),
+            'Training loss'
+        )
+
+        # in the following I will test the functionality of the plot for the graphs of 
+        # the approximated and the original functions
+        self.assertEqual(
+            graphs_axis.get_title(),
+            'Original function against the approximated'
+        )
+        self.assertEqual(          # should be two since there are two graphs plotted against each other
+            len(graphs_axis.lines),
+            2
+        )
+        # the following two assertions check the labels for the two graphs in the plot 
+        self.assertEqual(
+            graphs_axis.lines[0].get_label(),
+            f'Original function, {name}'
+        )
+        self.assertEqual(
+            graphs_axis.lines[1].get_label(),
+            'Approximated function'
+        )
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
