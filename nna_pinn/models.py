@@ -1,36 +1,43 @@
+
 import numpy as np
 import torch
 import torch.nn as nn
 import matplotlib.pyplot as plt
 
-# -----------------------------
-# 1) ReLU MLP for x^3 + x + 0.5
-# -----------------------------
-class ReLUNetwork(nn.Module):
-    def __init__(self, input_dim=1, hidden_dim=128, output_dim=1):
-        super(ReLUNetwork, self).__init__()
-        self.network = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, output_dim)
-        )
-    def forward(self, x):
-        return self.network(x)
+# Reproducibility
+torch.manual_seed(0)
+np.random.seed(0)
 
-# -----------------------------
-# 2) PINN for u'' - 6x = 0 with u(0)=0.5, u'(0)=1
-# -----------------------------
+# Optional: use GPU if available
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+class ReLUNetwork(nn.Module):
+    def __init__(self, input_dim=1, hidden_dim=64, output_dim=1):
+        super(ReLUNetwork, self).__init__()
+        self.fc1 = nn.Linear(input_dim, hidden_dim)
+        self.relu = nn.ReLU()
+        self.fc2 = nn.Linear(hidden_dim, output_dim)
+
+    def forward(self, x):
+        x = self.fc1(x)
+        x = self.relu(x)
+        x = self.fc2(x)
+        return x
+
+
 class PINN(nn.Module):
-    def __init__(self, hidden_dim=128):
+    """
+    Solves u'' - 2 = 0 with u(0)=0, u'(0)=0 so that u(x)=x^2
+    """
+    def __init__(self):
         super(PINN, self).__init__()
         self.layers = nn.Sequential(
-            nn.Linear(1, hidden_dim),
+            nn.Linear(1, 50),
             nn.Tanh(),
-            nn.Linear(hidden_dim, hidden_dim),
+            nn.Linear(50, 50),
             nn.Tanh(),
-            nn.Linear(hidden_dim, 1),
+            nn.Linear(50, 1),
         )
 
     def forward(self, x):
