@@ -2,7 +2,7 @@ import numpy as np
 import time
 import torch
 import torch.nn as nn
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt 
 
 
 def plot_comparison(x, y_true, y_relu, y_pinn, title="PINN vs ReLU vs Analytical on [-5, 5]"):
