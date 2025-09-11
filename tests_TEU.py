@@ -78,13 +78,15 @@ class TestUtilities(unittest.TestCase):
                                        self.optimizer,
                                        self.dl,
                                        self.test_dl,
-                                       self.criterion)
+                                       self.criterion,
+                                       device=True)
 
         self.wrapped_model_pinn = TrainEval(self.model,
                                             self.optimizer,
                                             self.dl,
                                             self.test_dl,
-                                            self.criterion)
+                                            self.criterion,
+                                            device=True)
 
     def test_shape_and_loss(self):
         '''
