@@ -10,17 +10,25 @@ class TrainEval:
     would work just fine.
     '''
 
-    def __init__(self, model, optimizer, dataloader, test_dataloader, criterion):
+    def __init__(self, model, optimizer, dataloader, test_dataloader, criterion, device:bool):
         '''
         We create four objects, model (defined by the pytorch library), results (which will be 
-        updated through training and evaluation processes), optimizer, dataloaders and 
-        criterion (loss funtion).
+        updated through training and evaluation processes), optimizer, dataloaders, 
+        criterion (loss funtion) and device (a boolean indicating whether to access the gpu or not).
         '''
-        self.model = model
         self.optimizer = optimizer
         self.criterion = criterion
         self.data_loader = dataloader
         self.test_data_loader = test_dataloader
+        if device:  #user wants to access gpu
+            if torch.cuda.is_available():
+                self.device = torch.device('cuda')
+            else:
+                print('gpu is not available right now...')
+                self.device = torch.device('cpu')
+        else:   #did not get permission to access gpu
+            self.device = torch.device('cpu')
+        self.model = model.to(self.device)
         self.results = {}
 
 
@@ -41,8 +49,8 @@ class TrainEval:
                 self.optimizer.zero_grad()
 
                 # separating the features and the target in each of the minibatches
-                y = x[:, -1].unsqueeze(1)
-                X = x[:, :-1].clone().detach().requires_grad_(True)
+                y = x[:, -1].unsqueeze(1).to(self.device)
+                X = x[:, :-1].clone().detach().requires_grad_(True).to(self.device)
 
                 # calculating the prediction, the first derivative, the second derivative, the residuals
                 # of it and the loss corresponding to them
@@ -101,8 +109,8 @@ class TrainEval:
                 self.optimizer.zero_grad()
 
                 # separating the features and the target in each of the minibatches
-                y = x[:, -1].unsqueeze(1)
-                X = x[:, :-1]
+                y = x[:, -1].unsqueeze(1).to(self.device)
+                X = x[:, :-1].to(self.device)
 
                 # calculating the prediction
                 preds = self.model(X)
