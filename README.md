@@ -1,33 +1,23 @@
-# 🧠 Neural Network Approximation
+# Project II - Neural Network Approximation
 
-### A Scientific Computing Practical Project
+## Branch Overview
 
----
+This branch contains the implementation of a neural network approximation pipeline, including:
 
-## 📌 Project Overview
+1. **Training and Evaluation Classes (`TrainEval`)**
+    - `train_general(num_epochs)`: Trains a neural network on provided data using a standard loss function (e.g., MSELoss).
+    - `train_pinn(num_epochs, init_condition, init_condition_derivative)`: Trains a physics-informed neural network (PINN) with derivatives incorporated into the loss function for modeling differential equations.
+    - `evaluate()`: Evaluates a trained model on test data, returning predictions, targets, and RMSE loss.
 
-This project demonstrates how **Neural Networks** can approximate mathematical functions using **PyTorch**. It focuses on training a feedforward neural network to learn functions like `f(x) = sin(x)`, `f(x) = x²`, and `f(x) = exp(-x²)` by minimizing the Mean Squared Error loss between predicted and actual values.
+2. **Plotting Class (`Plotting`)**
+    - `plot_loss()`: Plots the training loss curve.
+    - `plot_graphs()`: Compares original function vs. approximated function.
+    - `show()`: Displays the plots. Updated to use `plt.show()` instead of `fig.show(block=True)` to maintain compatibility.
 
----
-
-## 📂 Project Structure
-
-```text
-.
-├── nna/                    # Core modules
-│   ├── data_loader.py      # Generate synthetic data
-│   ├── model.py            # Network architecture
-│   ├── train.py            # Training routine
-│   ├── evaluate.py         # Evaluation of model
-│   └── utils.py            # Helper functions
-│
-├── tests/                 # Unit tests using pytest
-│   ├── test_data_loader.py
-│   ├── test_model.py
-│   ├── test_train.py
-│   ├── test_evaluate.py
-│   └── test_utils.py
-│
-├── requirements.txt       # Dependencies
-├── README.md              # Project summary
-└── .gitlab-ci.yml         # (Optional) GitLab CI pipeline
+3. **Testing with `unittest`**
+    - Tests for:
+        - Correct output shape of the model.
+        - Loss decrease after training.
+        - Functionality of plotting class.
+        - Evaluate function returns correct keys and data types.
+    - Uses a `DummyNN` model for lightweight testing.

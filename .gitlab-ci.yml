@@ -1,0 +1,22 @@
+image: python:3.9
+variables:
+  REQUIREMENTS_FILE: "requirements_TEU.txt"
+  TEST_FILE: "tests_TEU.py"
+stages:
+  - test
+
+run_tests:
+  stage: test
+  script:
+    - echo "Installing dependencies..."
+    - pip install --upgrade pip
+    - pip install -r $REQUIREMENTS_FILE
+    - echo "Running tests..."
+    - python -m unittest -v $TEST_FILE
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .cache/pip
+    policy: pull
+  artifacts:
+    when: always
