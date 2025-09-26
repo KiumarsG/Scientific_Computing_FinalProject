@@ -100,7 +100,8 @@ class TestUtilities(unittest.TestCase):
         self.model_pinn, epoch_data_pinn, timer = self.wrapped_model_pinn.train_pinn(
             num_epochs=100,
             init_condition=1.0,    #initial condition for f(x)=x^2
-            init_condition_derivative=0.0   #same as above line
+            init_condition_derivative=0.0,   #same as above line
+            function_name='x^2'
             )
 
         to_test_shape = self.model(self.synthetic_train_data[:, :-1]).shape
@@ -142,7 +143,8 @@ class TestUtilities(unittest.TestCase):
         plotter = Plotting(self.model,
                            epoch_data,
                            self.synthetic_train_data,
-                           function_name=name)
+                           function_name=name,
+                           num_var=1)
         
 
         #first I will define a variable for each of the plots
