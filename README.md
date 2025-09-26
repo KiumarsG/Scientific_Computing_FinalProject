@@ -1,6 +1,6 @@
 # Project II - Neural Network Approximation
 
-## Branch Overview
+## TEU Branch Overview
 
 This branch contains the implementation of a neural network approximation pipeline, including:
 
