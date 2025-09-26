@@ -28,7 +28,7 @@ class ReLUNetwork(nn.Module):
 
 class PINN(nn.Module):
         """
-    Solves u'' - 2 = 0 with u(0)=0, u'(0)=0 so that u(x)=x^2
+    Solves f'' - 2 = 0 with f(0)=0, f'(0)=0 so that f(x)=x^2
     """
     def _init_(self, num_variables):
         super()._init_()
