@@ -96,8 +96,8 @@ class TestUtilities(unittest.TestCase):
         an AI to generate it (for a simple function like f(x)=x^2) for me and define the data 
         variables locally inside the function.
         '''
-        self.model, epoch_data = self.wrapped_model.train_general(num_epochs=100)
-        self.model_pinn, epoch_data_pinn = self.wrapped_model_pinn.train_pinn(
+        self.model, epoch_data, time = self.wrapped_model.train_general(num_epochs=100)
+        self.model_pinn, epoch_data_pinn, time = self.wrapped_model_pinn.train_pinn(
             num_epochs=100,
             init_condition=1.0,    #initial condition for f(x)=x^2
             init_condition_derivative=0.0   #same as above line
