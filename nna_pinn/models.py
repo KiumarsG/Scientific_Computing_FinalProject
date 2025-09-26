@@ -27,13 +27,13 @@ class ReLUNetwork(nn.Module):
 
 
 class PINN(nn.Module):
-    """
+        """
     Solves u'' - 2 = 0 with u(0)=0, u'(0)=0 so that u(x)=x^2
     """
-    def __init__(self):
-        super(PINN, self).__init__()
+    def _init_(self, num_variables):
+        super()._init_()
         self.layers = nn.Sequential(
-            nn.Linear(1, 50),
+            nn.Linear(num_variables, 50),
             nn.Tanh(),
             nn.Linear(50, 50),
             nn.Tanh(),
