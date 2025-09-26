@@ -14,6 +14,7 @@ class Plotting:
             self.fig, self.axes = plt.subplots(1, 1, figsize=(5, 5))
         self.data = epoch_data
         self.model = model
+        self.device = next(self.model.parameters()).device
         self.synthetic_data = synthetic_data
         self.name = function_name
 
@@ -41,14 +42,16 @@ class Plotting:
         data for plotting. The approximated function would use the same x-values 
         used for the original one and will predict values.
         '''
-        model_preds = self.model(self.synthetic_data[:, :-1]).detach().numpy()
-        synthetic_data = self.synthetic_data.detach().numpy()
+        model_preds = self.model(
+            self.synthetic_data[:, :-1].to(self.device)
+        ).detach().cpu().numpy()
+        synthetic_data = self.synthetic_data.detach().cpu().numpy()
         self.axes[1].plot(synthetic_data[:, :-1],
-                             synthetic_data[:, -1],
-                             label=f'Original function, {self.name}')
+                          synthetic_data[:, -1],
+                          label=f'Original function, {self.name}')
         self.axes[1].plot(synthetic_data[:, :-1],
-                             model_preds,
-                             label='Approximated function')
+                          model_preds,
+                          label='Approximated function')
         self.axes[1].set_xlabel('x')
         self.axes[1].set_ylabel('y')
         self.axes[1].set_title('Original function against the approximated')
@@ -81,14 +84,15 @@ class Plotting:
           x_grid,
           true_z,
           alpha=0.5 # this is to make the surface transparent so that comparing
-                    # the approximated points with the surface would be easier
-                              
+                    # the approximated points with the surface would be easier                         
       )
 
       # now we get to the points we use for approximating
-      x_coord = self.synthetic_data[:, 0].numpy()
-      y_coord = self.synthetic_data[:, 1].numpy()
-      z_pred = self.model(self.synthetic_data[:, :-1]).detach().numpy().flatten()
+      x_coord = self.synthetic_data[:, 0].cpu().numpy()
+      y_coord = self.synthetic_data[:, 1].cpu().numpy()
+      z_pred = self.model(
+          self.synthetic_data[:, :-1].to(self.device)
+      ).detach().cpu().numpy().flatten()
 
       ax1.scatter(
           y_coord,
