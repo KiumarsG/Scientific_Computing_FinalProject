@@ -1,0 +1,33 @@
+stages:
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - python --version
+  - pip install --upgrade pip setuptools wheel
+  - pip install -r requirements.txt
+  - pip install pytest pytest-cov matplotlib torch
+
+test:
+  stage: test
+  script:
+    # Run all tests with coverage and JUnit XML output
+    - pytest --maxfail=1 --disable-warnings --cov=. --cov-report=xml --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - report.xml
+      - coverage.xml
+      - .coverage
