@@ -110,7 +110,7 @@ class TrainEval:
                                                create_graph=True)[0][:, 1].unsqueeze(1) 
 
                     # PDE Residual: u_xx + u_yy = 0 (Laplace's Equation)
-                    residual = u_xx + u_yy
+                    residual = u_xx + u_yy + 2*preds
 
                     x_init = torch.tensor([[0.0, 0.0]], dtype=torch.float32, 
                                           device=self.device, 
