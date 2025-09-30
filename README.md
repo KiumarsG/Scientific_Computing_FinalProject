@@ -1,6 +1,6 @@
 # Neural Network Approximation: PINNs vs ReLU Models
 
-This repository contains the implementation, experiments, and report for our project on **Neural Network Approximation** with a focus on **1D and 2D function approximation**. We explore and compare two powerful deep learning approaches:  
+This repository contains the implementation, experiments, and report for our project on **Neural Network Approximation** with a focus on **1D and 2D function approximation**. We explore and compare two deep learning approaches:  
 - **ReLU-based Feedforward Networks**
 - **Physics-Informed Neural Networks (PINNs)**  
 
@@ -23,7 +23,7 @@ The project demonstrates how neural networks can approximate 1D and 2D functions
 
 ---
 ## Project Description and Goals
-The main goal of this project is to investigate the ability of neural networks to approximate **1D & 2D mathematical functions**. Specifically, we:  
+The main goal of this project is to investigate the ability of neural networks to approximate **1D & 2D mathematical functions** f:[0,1]→R and f:[0,1]2→Rf : [0,1]^2 \rightarrow \mathbb{R}f:[0,1]2→R using . Specifically, we:  
 - evaluate **ReLU-based models** as universal function approximators.  
 - develop **PINNs** that incorporate ODE constraints into the training process.  
 - compare their performances and computational trade-offs.  
