@@ -46,3 +46,40 @@ Clone this repository and install dependencies:
 git clone https://gitlab.com/your-username/NN-Approximation.git
 cd NN-Approximation
 pip install -r requirements.txt
+
+
+## Dependencies include:
+Python 3.9+
+PyTorch
+NumPy, Matplotlib, SciPy
+Jupyter Notebook
+
+---
+
+## Results and Discussion
+
+PINNs: High accuracy with small datasets; strong at enforcing PDE constraints but computationally demanding.                 
+ReLU Networks: Efficient and flexible, strong in data-rich settings, but struggle with enforcing physics without explicit constraints.      
+Both models confirmed the universal approximation theorem in practice but exhibited trade-offs in scalability, interpretability, and generalization.
+
+---
+
+##  Ideas for Improvement
+Explore hybrid PINN-ReLU models to combine efficiency and physics-awareness. 
+Extend to integro-differential and fractional-order PDEs.   
+Optimize training with adaptive loss weighting and spectral bias reduction techniques.   
+Investigate transfer learning for PINNs to reduce computation time across similar PDEs.  
+
+---
+
+##  References
+
+Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. Journal of Computational Physics.
+
+Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep Learning. MIT Press.
+
+Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS.
+
+Liu, B., & Liang, Y. (2021). Optimal function approximation with ReLU neural networks. Neurocomputing.
+
+Fokina, D., & Oseledets, I. (2023). Growing axons: greedy learning of neural networks with application to function approximation. RNAMM.
