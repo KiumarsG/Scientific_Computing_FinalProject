@@ -10,7 +10,7 @@ The project demonstrates how neural networks can approximate 1D and 2D functions
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 1. [Project Description and Goals](#project-description-and-goals)  
 2. [Repository Structure](#repository-structure)  
 3. [Methodology](#methodology)  
@@ -22,10 +22,65 @@ The project demonstrates how neural networks can approximate 1D and 2D functions
 9. [References](#references)  
 
 ---
-## 🎯 Project Description and Goals
+## Project Description and Goals
 The main goal of this project is to investigate the ability of neural networks to approximate **1D & 2D mathematical functions**. Specifically, we:  
 - evaluate **ReLU-based models** as universal function approximators.  
-- develop **PINNs** that incorporate DE constraints into the training process.  
+- develop **PINNs** that incorporate ODE constraints into the training process.  
 - compare their performances and computational trade-offs.  
 
 ---
+
+## 🧠 Methodology
+We implemented and compared two models:  
+
+- **PINNs**: Physics-Informed Neural Networks that incorporate ODE residuals into the loss function.  
+- **ReLU Networks**: Classical feedforward MLPs with ReLU activations, leveraging their universal approximation property.  
+
+Each model was tested on diferent classes of **1D and 2D functions**.  
+
+---
+
+##  Installation
+Clone this repository and install dependencies:  
+```bash
+git clone https://gitlab.com/your-username/NN-Approximation.git
+cd NN-Approximation
+pip install -r requirements.txt
+
+---
+
+## Dependencies include:
+Python 3.9+
+PyTorch
+NumPy, Matplotlib, SciPy
+Jupyter Notebook
+
+---
+
+##  Results and Discussion
+
+PINNs: High accuracy with small datasets; strong at enforcing PDE constraints but computationally demanding.                 
+ReLU Networks: Efficient and flexible, strong in data-rich settings, but struggle with enforcing physics without explicit constraints.      
+Both models confirmed the universal approximation theorem in practice but exhibited trade-offs in scalability, interpretability, and generalization.
+
+---
+
+##  Ideas for Improvement
+Explore hybrid PINN-ReLU models to combine efficiency and physics-awareness. 
+Extend to integro-differential and fractional-order PDEs.   
+Optimize training with adaptive loss weighting and spectral bias reduction techniques.   
+Investigate transfer learning for PINNs to reduce computation time across similar PDEs.  
+
+---
+
+##  References
+
+Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. Journal of Computational Physics.
+
+Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep Learning. MIT Press.
+
+Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS.
+
+Liu, B., & Liang, Y. (2021). Optimal function approximation with ReLU neural networks. Neurocomputing.
+
+Fokina, D., & Oseledets, I. (2023). Growing axons: greedy learning of neural networks with application to function approximation. RNAMM.
