@@ -1,6 +1,6 @@
 # Neural Network Approximation: PINNs vs ReLU Models
 
-This repository contains the implementation, experiments, and report for our project on **Neural Network Approximation** with a focus on **2D function approximation**. We explore and compare two powerful deep learning approaches:  
+This repository contains the implementation, experiments, and report for our project on **Neural Network Approximation** with a focus on **1D and 2D function approximation**. We explore and compare two powerful deep learning approaches:  
 - **ReLU-based Feedforward Networks**
 - **Physics-Informed Neural Networks (PINNs)**  
 
