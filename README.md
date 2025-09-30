@@ -1,23 +1,31 @@
-# Project II - Neural Network Approximation
+# Neural Network Approximation: PINNs vs ReLU Models
 
-## TEU Branch Overview
+This repository contains the implementation, experiments, and report for our project on **Neural Network Approximation** with a focus on **2D function approximation**. We explore and compare two powerful deep learning approaches:  
+- **ReLU-based Feedforward Networks**
+- **Physics-Informed Neural Networks (PINNs)**  
 
-This branch contains the implementation of a neural network approximation pipeline, including:
+---
+  
+The project demonstrates how neural networks can approximate 1D and 2D functions, highlighting the trade-offs between data-driven and physics-informed approaches.
 
-1. **Training and Evaluation Classes (`TrainEval`)**
-    - `train_general(num_epochs)`: Trains a neural network on provided data using a standard loss function (e.g., MSELoss).
-    - `train_pinn(num_epochs, init_condition, init_condition_derivative)`: Trains a physics-informed neural network (PINN) with derivatives incorporated into the loss function for modeling differential equations.
-    - `evaluate()`: Evaluates a trained model on test data, returning predictions, targets, and RMSE loss.
+---
 
-2. **Plotting Class (`Plotting`)**
-    - `plot_loss()`: Plots the training loss curve.
-    - `plot_graphs()`: Compares original function vs. approximated function.
-    - `show()`: Displays the plots. Updated to use `plt.show()` instead of `fig.show(block=True)` to maintain compatibility.
+## 📑 Table of Contents
+1. [Project Description and Goals](#project-description-and-goals)  
+2. [Repository Structure](#repository-structure)  
+3. [Methodology](#methodology)  
+4. [Installation](#installation)  
+5. [Usage](#usage)  
+6. [Experiments](#experiments)  
+7. [Results and Discussion](#results-and-discussion)  
+8. [Ideas for Improvement](#ideas-for-improvement)  
+9. [References](#references)  
 
-3. **Testing with `unittest`**
-    - Tests for:
-        - Correct output shape of the model.
-        - Loss decrease after training.
-        - Functionality of plotting class.
-        - Evaluate function returns correct keys and data types.
-    - Uses a `DummyNN` model for lightweight testing.
+---
+## 🎯 Project Description and Goals
+The main goal of this project is to investigate the ability of neural networks to approximate **1D & 2D mathematical functions**. Specifically, we:  
+- evaluate **ReLU-based models** as universal function approximators.  
+- develop **PINNs** that incorporate DE constraints into the training process.  
+- compare their performances and computational trade-offs.  
+
+---
