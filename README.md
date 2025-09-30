@@ -36,14 +36,14 @@ We implemented and compared two models:
 - **PINNs**: Physics-Informed Neural Networks that incorporate ODE residuals into the loss function.  
 - **ReLU Networks**: Classical feedforward MLPs with ReLU activations, leveraging their universal approximation property.  
 
-Each model was tested on diferent classes of **1D and 2D functions**.  
+Each model was tested on **1D and 2D functions**.  
 
 
-## Installation
-Python 3.9+
-PyTorch
-NumPy, Matplotlib, SciPy
-Jupyter Notebook
+## Installation  
+Python 3.9+          
+PyTorch            
+NumPy, Matplotlib, SciPy            
+Jupyter Notebook    
 
 ---
 ## Results and Discussion
