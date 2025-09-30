@@ -54,7 +54,7 @@ Both models confirmed the universal approximation theorem in practice but exhibi
 
 ---
 ##  Ideas for Improvement
-Explore hybrid PINN-ReLU models to combine efficiency and physics-awareness. 
+Explore hybrid PINN-ReLU models to combine efficiency and physics-awareness.                                                      
 Extend to integro-differential and fractional-order PDEs.   
 Optimize training with adaptive loss weighting and spectral bias reduction techniques.   
 Investigate transfer learning for PINNs to reduce computation time across similar PDEs.  
@@ -62,15 +62,11 @@ Investigate transfer learning for PINNs to reduce computation time across simila
 ---
 ##  References
 
-Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. Journal of Computational Physics.
-
-Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep Learning. MIT Press.
-
-Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS.
-
-Liu, B., & Liang, Y. (2021). Optimal function approximation with ReLU neural networks. Neurocomputing.
-
-Fokina, D., & Oseledets, I. (2023). Growing axons: greedy learning of neural networks with application to function approximation. RNAMM.
+[1] Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. Journal of Computational Physics.          
+[2] Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep Learning. MIT Press.                         
+[3] Paszke, A., et al. (2019). PyTorch: An Imperative Style, High-Performance Deep Learning Library. NeurIPS.                   
+[4] Liu, B., & Liang, Y. (2021). Optimal function approximation with ReLU neural networks. Neurocomputing.                                    
+[5] Fokina, D., & Oseledets, I. (2023). Growing axons: greedy learning of neural networks with application to function approximation. RNAMM.
 
 
 
